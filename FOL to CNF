@@ -1,0 +1,24 @@
+import re
+
+def fol_to_cnf(expression):
+    # Remove implication
+    expression = expression.replace(" -> ", " OR NOT ")
+
+    # Remove double negation
+    expression = expression.replace("NOT NOT ", "")
+
+    # Distribute OR over AND
+    expression = expression.replace(
+        "(A AND B) OR C",
+        "(A OR C) AND (B OR C)"
+    )
+
+    return expression
+
+
+fol = "NOT P -> Q"
+
+cnf = fol_to_cnf(fol)
+
+print("FOL Expression:", fol)
+print("CNF Expression:", cnf)
