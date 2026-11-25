@@ -1,0 +1,31 @@
+import random
+import math
+
+def objective(x):
+    return x * x
+
+def simulated_annealing():
+    current = random.randint(-10, 10)
+    temperature = 100
+
+    while temperature > 1:
+        new = current + random.choice([-1, 1])
+
+        if objective(new) < objective(current):
+            current = new
+        else:
+            probability = math.exp(
+                (objective(current) - objective(new)) / temperature
+            )
+
+            if random.random() < probability:
+                current = new
+
+        temperature *= 0.9
+
+    return current
+
+result = simulated_annealing()
+
+print("Best solution:", result)
+print("Minimum value:", objective(result))
