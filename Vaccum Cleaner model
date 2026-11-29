@@ -1,0 +1,31 @@
+
+# Model-Based Vacuum Cleaner Agent
+
+rooms = {
+    'A': 'Dirty',
+    'B': 'Dirty'
+}
+
+location = 'A'
+
+def vacuum_agent(location, rooms):
+    if rooms[location] == 'Dirty':
+        print("Room", location, "is Dirty - Cleaning")
+        rooms[location] = 'Clean'
+
+    elif location == 'A':
+        print("Moving Right")
+        location = 'B'
+
+    else:
+        print("Moving Left")
+        location = 'A'
+
+    return location
+
+# Simulation
+for i in range(4):
+    print("\nStep", i + 1)
+    location = vacuum_agent(location, rooms)
+
+print("\nFinal Room Status:", rooms)
