@@ -1,0 +1,48 @@
+
+import random
+
+def conflicts(board):
+    count = 0
+    for i in range(4):
+        for j in range(i + 1, 4):
+            if board[i] == board[j] or abs(board[i] - board[j]) == abs(i - j):
+                count += 1
+    return count
+
+def hill_climbing():
+    board = [random.randint(0, 3) for _ in range(4)]
+
+    while True:
+        current = conflicts(board)
+
+        if current == 0:
+            return board
+
+        best = board[:]
+        min_conflicts = current
+
+        for col in range(4):
+            for row in range(4):
+                new_board = board[:]
+                new_board[col] = row
+                c = conflicts(new_board)
+
+                if c < min_conflicts:
+                    min_conflicts = c
+                    best = new_board
+
+        if best == board:
+            board = [random.randint(0, 3) for _ in range(4)]
+        else:
+            board = best
+
+solution = hill_climbing()
+
+print("Solution:")
+for row in range(4):
+    for col in range(4):
+        if solution[col] == row:
+            print("Q", end=" ")
+        else:
+            print(".", end=" ")
+    print()
