@@ -1,0 +1,86 @@
+
+# Propositional Logic in Python
+
+print("PROPOSITIONAL LOGIC")
+print("-----------------------------")
+
+# Define propositions
+P = True
+Q = False
+
+print("P =", P)
+print("Q =", Q)
+
+# Logical Operations
+print("\nLogical Operations:")
+print("-----------------------------")
+
+# AND operation
+and_result = P and Q
+print("P AND Q =", and_result)
+
+# OR operation
+or_result = P or Q
+print("P OR Q =", or_result)
+
+# NOT operation
+not_p = not P
+print("NOT P =", not_p)
+
+# NOT Q
+not_q = not Q
+print("NOT Q =", not_q)
+
+# Implication (P -> Q)
+implies = (not P) or Q
+print("P IMPLIES Q =", implies)
+
+# Biconditional (P <-> Q)
+iff = P == Q
+print("P IFF Q =", iff)
+
+# Generate Truth Table
+print("\nTRUTH TABLE")
+print("----------------------------------------")
+print("P\tQ\tAND\tOR\tNOT P\tIMPLIES\tIFF")
+print("----------------------------------------")
+
+values = [True, False]
+
+for p in values:
+    for q in values:
+        and_value = p and q
+        or_value = p or q
+        not_value = not p
+        implies_value = (not p) or q
+        iff_value = p == q
+
+        print(p, "\t", q, "\t", and_value,
+              "\t", or_value, "\t", not_value,
+              "\t", implies_value, "\t", iff_value)
+
+# Additional Logical Expressions
+print("\nADDITIONAL EXPRESSIONS")
+print("----------------------------------------")
+
+expression1 = (P and Q) or not P
+expression2 = (P or Q) and not Q
+expression3 = (not P) or (not Q)
+
+print("(P AND Q) OR NOT P =", expression1)
+print("(P OR Q) AND NOT Q =", expression2)
+print("NOT P OR NOT Q =", expression3)
+
+# Check logical equivalence
+print("\nLOGICAL EQUIVALENCE")
+print("----------------------------------------")
+
+a = not (P and Q)
+b = (not P) or (not Q)
+
+if a == b:
+    print("De Morgan's Law is TRUE")
+else:
+    print("De Morgan's Law is FALSE")
+
+print("\nProgram completed successfully!")
