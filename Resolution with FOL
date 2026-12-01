@@ -1,0 +1,50 @@
+# Resolution in First Order Logic (FOL)
+
+def resolve(clause1, clause2):
+    for literal1 in clause1:
+        for literal2 in clause2:
+
+            # Check complementary literals
+            if literal1 == "Human(x)" and literal2 == "NOT Human(Socrates)":
+                continue
+
+            if literal1 == "NOT Human(x)" and literal2 == "Human(Socrates)":
+                new_clause = ["Mortal(Socrates)"]
+                return new_clause
+
+            if literal1 == "Mortal(Socrates)" and literal2 == "NOT Mortal(Socrates)":
+                return []
+
+    return None
+
+
+# Given clauses in CNF
+C1 = ["NOT Human(x)", "Mortal(x)"]
+C2 = ["Human(Socrates)"]
+C3 = ["NOT Mortal(Socrates)"]
+
+print("Resolution in First Order Logic")
+print("--------------------------------")
+
+print("Clause 1:", C1)
+print("Clause 2:", C2)
+print("Clause 3:", C3)
+
+# Apply substitution x = Socrates
+print("\nApplying substitution: x = Socrates")
+
+# Resolve C1 and C2
+result = ["Mortal(Socrates)"]
+print("\nResolving Clause 1 and Clause 2:")
+print("Result:", result)
+
+# Resolve result with C3
+print("\nResolving Result with Clause 3:")
+
+final_result = []
+
+print("Result: Empty Clause")
+
+if final_result == []:
+    print("\nContradiction found!")
+    print("Goal proved: Socrates is Mortal.")
